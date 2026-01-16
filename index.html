@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hunt for the Number One Memelord</title>
+    <meta name="description" content="SOJ Memelord Competition - Submit your best meme video for a chance to win 300 Ornate Jade!">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+        }
+        .memelord-gradient {
+            background: linear-gradient(135deg, #ff8a00, #e52e71, #da22ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .btn-primary {
+            @apply bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300 ease-in-out transform hover:-translate-y-0.5 shadow-lg;
+        }
+        .btn-secondary {
+            @apply bg-gradient-to-r from-blue-600 to-teal-500 hover:from-blue-700 hover:to-teal-600 text-white font-bold py-3 px-6 rounded-lg transition duration-300 ease-in-out transform hover:-translate-y-0.5 shadow-lg;
+        }
+        .card {
+            @apply bg-gray-800 bg-opacity-70 backdrop-blur-lg rounded-xl shadow-xl p-6 border border-gray-700 transition-all duration-300 hover:shadow-2xl hover:border-purple-500;
+        }
+        .timeline-item {
+            @apply flex flex-col md:flex-row items-center mb-8 relative;
+        }
+        .timeline-item:not(:last-child):after {
+            @apply absolute top-16 md:top-6 left-8 md:left-auto md:right-0 w-0.5 h-full bg-gradient-to-b from-purple-500 to-pink-500 z-0;
+            content: '';
+            height: calc(100% - 2rem);
+        }
+        .timeline-date {
+            @apply bg-gradient-to-r from-purple-600 to-pink-600 text-white font-bold py-1 px-3 rounded-full text-sm mr-4;
+        }
+        .example-card {
+            @apply border-l-4 border-pink-500 pl-4 py-2 my-3;
+        }
+        .section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ─── Updated Crown Styling ─── */
+        .crown-container {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 32px;
+            position: relative;
+            filter: drop-shadow(0 0 25px rgba(218, 34, 255, 0.6));
+        }
+
+        .crown-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            animation: float-crown 7s ease-in-out infinite;
+            transform-origin: center bottom;
+            transition: filter 0.4s ease;
+        }
+
+        .crown-container:hover img {
+            filter: drop-shadow(0 0 40px rgba(218, 34, 255, 0.9));
+            animation-duration: 5s;
+        }
+
+        @keyframes float-crown {
+            0%, 100%   { transform: translateY(0) rotate(0deg); }
+            25%        { transform: translateY(-22px) rotate(4deg); }
+            75%        { transform: translateY(-22px) rotate(-4deg); }
+        }
+
+        /* Rest of your existing styles... */
+        .neon-border {
+            position: relative;
+        }
+        .neon-border::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #ff8a00, #e52e71, #da22ff, #00c3ff);
+            z-index: -1;
+            border-radius: 12px;
+            animation: borderAnimation 3s linear infinite;
+            background-size: 400% 400%;
+        }
+        @keyframes borderAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .timeline-step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        .timeline-step:last-child {
+            margin-bottom: 0;
+        }
+        .timeline-step:before {
+            content: '';
+            position: absolute;
+            left: 24px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #da22ff, #e52e71);
+            z-index: 1;
+        }
+        .timeline-step:last-child:before {
+            height: 30px;
+        }
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, #ff8a00, #da22ff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            z-index: 2;
+            margin-right: 20px;
+        }
+        .step-content {
+            background: rgba(30, 41, 59, 0.7);
+            border-radius: 12px;
+            padding: 20px;
+            flex: 1;
+            border-left: 4px solid #da22ff;
+        }
+        .step-title {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #da22ff;
+            margin-bottom: 8px;
+        }
+        .step-description {
+            color: #cbd5e1;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    <!-- Hero Section -->
+    <section id="hero" class="py-16 bg-gradient-to-br from-gray-900 via-purple-900 to-indigo-900 text-white neon-border">
+        <div class="container mx-auto px-4 text-center">
+            
+            <h1 class="text-4xl md:text-6xl font-bold mb-6">
+                The Hunt for the <span class="memelord-gradient">Number One Memelord</span>
+            </h1>
+            <p class="text-xl max-w-3xl mx-auto mb-8">
+                Think you've got peak meme energy? It's time to prove it. We're officially opening our Number One Memelord minigame!
+            </p>
+            
+        </div>
+    </section>
+
+    <!-- Rules Section -->
+    <section id="rules" class="py-16 bg-gray-900 bg-opacity-50 section">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-pink-400">
+                Competition <span class="memelord-gradient">Rules</span>
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="card">
+                    <h3 class="text-xl font-semibold mb-4 text-pink-400">Content Requirements</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-start"><span class="text-pink-400 mr-2">•</span><span>SOJ meme only!</span></li>
+                        <li class="flex items-start"><span class="text-pink-400 mr-2">•</span><span>Solo content only - no group videos</span></li>
+                        <li class="flex items-start"><span class="text-pink-400 mr-2">•</span><span>Required length: 15-20 seconds</span></li>
+                        <li class="flex items-start"><span class="text-pink-400 mr-2">•</span><span>Format: TikTok / vertical</span></li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3 class="text-xl font-semibold mb-4 text-pink-400">Language & Text</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-start"><span class="text-pink-400 mr-2">•</span><span>All on-screen text in English</span></li>
+                        <li class="flex items-start"><span class="text-pink-400 mr-2">•</span><span>Non-English content must have English subtitles</span></li>
+                        <li class="flex items-start"><span class="text-pink-400 mr-2">•</span><span>Translation required if original is non-English</span></li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3 class="text-xl font-semibold mb-4 text-pink-400">Anonymity</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-start"><span class="text-pink-400 mr-2">•</span><span>No names, IDs, IGNs, watermarks</span></li>
+                        <li class="flex items-start"><span class="text-pink-400 mr-2">•</span><span>No revealing information about creator</span></li>
+                        <li class="flex items-start"><span class="text-pink-400 mr-2">•</span><span>Maintain anonymous spirit throughout</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-12 card max-w-4xl mx-auto">
+                <h3 class="text-2xl font-bold mb-4 text-pink-400">Submission Process</h3>
+                <p class="mb-4">
+                    Send your meme video via PM to <strong>Ghislain</strong>. Ghislain will post all submitted memes for members to see.
+                </p>
+                <p class="font-semibold text-pink-400">
+                    No names, IDs, IGNs, watermarks, or anything that could reveal who you are.
+                </p>
+            </div>
+
+            <div class="mt-8 card max-w-4xl mx-auto">
+                <h3 class="text-2xl font-bold mb-4 text-pink-400">Voting & Anonymity</h3>
+                <p>
+                    Meme creators must not promote, hint at, or claim their own videos in any way. No campaigning, no "that one's mine", no secret nudges — let the memes speak for themselves!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="timeline" class="py-16 bg-gray-900 bg-opacity-50 section">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-pink-400">
+                Event <span class="memelord-gradient">Timeline</span> (PH time)
+            </h2>
+
+            <div class="max-w-4xl mx-auto">
+                <div class="timeline-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <div class="timeline-date mb-2">Jan 25 - Jan 30</div>
+                        <div class="step-title">Submission Period</div>
+                        <div class="step-description">Submit your meme videos via PM to Ghislain. All submissions will be posted for viewing.</div>
+                    </div>
+                </div>
+
+                <div class="timeline-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <div class="timeline-date mb-2">Jan 31</div>
+                        <div class="step-title">Polling - Round 1</div>
+                        <div class="step-description">Guild-wide voting begins. Members vote for their favorite memes.</div>
+                    </div>
+                </div>
+
+                <div class="timeline-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <div class="timeline-date mb-2">Feb 1 - Feb 2</div>
+                        <div class="step-title">Polling - Rounds 2 & 3</div>
+                        <div class="step-description">Additional rounds if needed based on initial voting results.</div>
+                    </div>
+                </div>
+
+                <div class="timeline-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <div class="timeline-date mb-2">Feb 3</div>
+                        <div class="step-title">Crowning Day</div>
+                        <div class="step-description">After Guild League - The ultimate Memelord is revealed!</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-16 card max-w-4xl mx-auto text-center">
+                <h3 class="text-2xl font-bold mb-4 text-pink-400">Reward</h3>
+                <p class="text-xl">
+                    The ultimate Memelord will receive <span class="font-bold text-pink-400">300 Ornate Jade</span> — FREE!
+                </p>
+                <p class="mt-4">
+                    Kindly sponsored by Flayra (Big thanks for fueling our meme economy!)
+                </p>
+            </div>
+
+            <div class="mt-8 card max-w-4xl mx-auto text-center">
+                <h3 class="text-2xl font-bold mb-4 text-pink-400">Tie Breaker</h3>
+                <p>
+                    If there's a tie... Another poll shall rise until a true Memelord is crowned
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Examples Section -->
+    <section id="examples" class="py-16 bg-gray-900 bg-opacity-50 section">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-pink-400">
+                Content <span class="memelord-gradient">Examples</span>
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <div class="card">
+                    <h3 class="text-xl font-bold mb-4 text-green-400">✅ Allowed Examples</h3>
+                    <ul class="space-y-3">
+                        <li class="example-card">Silent memes with English captions</li>
+                        <li class="example-card">Voiceover in any language with English subtitles</li>
+                        <li class="example-card">Non-English text fully translated into English</li>
+                        <li class="example-card">Reaction memes with English text overlays</li>
+                        <li class="example-card">Digital arts memes</li>
+                        <li class="example-card">Pictures memes or digital art memes related to SOJ game</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3 class="text-xl font-bold mb-4 text-red-400">❌ Not Allowed Examples</h3>
+                    <ul class="space-y-3">
+                        <li class="example-card">Non-English text without English translation</li>
+                        <li class="example-card">Subtitles in mixed languages without English</li>
+                        <li class="example-card">Group videos, collabs, or multiple people on screen</li>
+                        <li class="example-card">Videos longer than 20 seconds or shorter than 15 seconds</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-16 text-center">
+                <h3 class="text-2xl font-bold mb-4 text-pink-400">Join Our First Mini Guild Event</h3>
+                <p class="text-lg max-w-3xl mx-auto">
+                    This is our first mini guild event so please if you could make time, join the guild event. 
+                    Thank you for your participation and have fun creating!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 bg-opacity-80 backdrop-blur-md text-white py-8 mt-auto border-t border-purple-500">
+        <div class="container mx-auto px-4 text-center">
+            <p class="mb-2">Hunt for the Number One Memelord Competition</p>
+            <p class="text-gray-400">© 2026 SOJ Memelord Championship. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll animation for sections
+        document.addEventListener('DOMContentLoaded', function() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            document.querySelectorAll('.section').forEach(section => {
+                observer.observe(section);
+            });
+            
+            // Trigger initial check
+            document.querySelectorAll('.section').forEach(section => {
+                if (section.getBoundingClientRect().top < window.innerHeight * 0.9) {
+                    section.classList.add('visible');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
